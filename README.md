@@ -80,7 +80,24 @@ Adding a classmate's agent would be harder because it will require to edit the s
 
 ### 4. How big is the tree
 
+| Board | Depth | Leaves | Slowest move |
+| 5x5 | 2 | 600 | 0.001 s |
+| 5x5 | 3 | 13,800 | 0.015 s |
+| 5x5 | 4 | 303,600 | 0.315 s |
+| 7x7 | 2 | 2,352 | 0.006 s |
+| 7x7 | 3 | 110,544 | 0.210 s |
+| 7x7 | 4 | 5,085,024 | 9.595 s |
+
 ### 5. Your heuristic
+
+```
+  #  Name                 Points  Wins  Draws  Losses
+  1  mine(depth 4)           137    45      2       1
+  2  mine(depth 2)           106    34      4      10
+  3  score only(depth 4)      56    15     11      22
+  4  score only(depth 2)      40    11      7      30
+  5  Greedy                    7     1      4      43
+```
 
 ### 6. Process
 
