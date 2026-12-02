@@ -46,7 +46,46 @@ pub fn round_robin(agents: &[Box<dyn Agent>], boards: &[Board], time_limit: Dura
     //   3. Record each result on both agents' lines. `Outcome::Win(Player::X)` means the
     //      agent playing X won, whichever agent that was.
     //   4. Sort by points, highest first. For ties, by name.
-    todo!("Checkpoint 3: round_robin")
+    // 1. One Standing per agent, in the same order as `agents`.
+    let mut standings: Vec<Standing> = agents.iter().map(|a| Standing::new(a.name())).collect();
+
+    // 2. Every ordered pair (i plays X, j plays O) on every board.
+    for i in 0..agents.len() {
+        for j in 0..agents.len() {
+            if i == j {
+                continue;
+            }
+            for board in boards {
+                let record = play_game(&*agents[i], &*agents[j], board, time_limit, false);
+
+                // 3. Record the result on both agents' lines.
+                match record.outcome {
+                    Outcome::Win(Player::X) => {
+                        standings[i].wins += 1;
+                        standings[j].losses += 1;
+                    }
+                    Outcome::Win(Player::O) => {
+                        standings[j].wins += 1;
+                        standings[i].losses += 1;
+                    }
+                    Outcome::Draw => {
+                        standings[i].draws += 1;
+                        standings[j].draws += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    // 4. Sort by points, highest first. Ties go by name.
+    standings.sort_by(|a, b| {
+        if a.points() != b.points() {
+            b.points().cmp(&a.points())
+        } else {
+            a.name.cmp(&b.name)
+        }
+    });
+    standings
     }
 
 /// Print standings as a table.

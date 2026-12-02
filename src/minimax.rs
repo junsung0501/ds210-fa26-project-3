@@ -12,7 +12,7 @@ pub type Heuristic = fn(&Board) -> i32;
 
 /// What your agent is called in standings. Change this when you enter the tournament:
 /// letters, digits and underscores only, up to 20 characters.
-pub const AGENT_NAME: &str = "Minimax";
+pub const AGENT_NAME: &str = "OpenTwos";
 
 pub struct Minimax {
     /// How many moves ahead to look. `usize::MAX` means all the way to the end.
@@ -122,10 +122,46 @@ pub fn score_only(board: &Board) -> i32 {
     board.score()
 }
 
-/// Your heuristic: a guess at how the game will end from a position that isn't finished.
-/// Positive favors X, negative favors O, and the units are runs of three, like `score()`.
-pub fn my_heuristic(board: &Board) -> i32 {
-    // Checkpoint 3. `board.score()` is a reasonable first guess: it says who is ahead.
-    // It's also blind to everything that hasn't finished yet. Make it see more.
-    board.score()
+/// Counts "open twos": three cells in a line where two hold the same player's mark and the
+/// third is empty, so that player is one move from a run of three. A wall or the other
+/// player's mark in the line kills it. Returns (X's open twos, O's open twos).
+fn open_twos(board: &Board) -> (i32, i32) {
+    let n = board.size() as isize;
+    let directions: [(isize, isize); 4] = [(0, 1), (1, 0), (1, 1), (1, -1)];
+    let mut x_twos = 0;
+    let mut o_twos = 0;
+    for row in 0..n {
+        for col in 0..n {
+            for (dr, dc) in directions {
+                let end_row = row + 2 * dr;
+                let end_col = col + 2 * dc;
+                if end_row < 0 || end_row >= n || end_col < 0 || end_col >= n {
+                    continue;
+                }
+                let window = [
+                    board.cell(row as usize, col as usize),
+                    board.cell((row + dr) as usize, (col + dc) as usize),
+                    board.cell(end_row as usize, end_col as usize),
+                ];
+                let xs = window.iter().filter(|c| **c == Cell::X).count();
+                let os = window.iter().filter(|c| **c == Cell::O).count();
+                let empties = window.iter().filter(|c| **c == Cell::Empty).count();
+                if xs == 2 && empties == 1 {
+                    x_twos += 1;
+                }
+                if os == 2 && empties == 1 {
+                    o_twos += 1;
+                }
+            }
+        }
     }
+    (x_twos, o_twos)
+}
+
+/// Your heuristic: a guess at how the game will end from a position that isn't finished.
+/// Positive favors X, negative favors O. A finished run counts 2, and an open two counts 1,
+/// because it is one move from a run but can still be blocked.
+pub fn my_heuristic(board: &Board) -> i32 {
+    let (x_twos, o_twos) = open_twos(board);
+    2 * board.score() + x_twos - o_twos
+}
