@@ -67,9 +67,16 @@ Answer the questions from the project handout here, under the headings below. Le
 
 ### 1. Clone or undo
 
+In 'search', I made a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. I could've also copied the whole board before every move because the search tries hundreds of thousands of moves, which means there are hundreds of thousands of copies. The cost is that it will take much more time than changing and un-changing one square, but it wouldn't use much extra memory as each copy is thrown away as soon as that move is done.
+
 ### 2. One trait, many agents
 
+Adding a classmate's agent would be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, it's just one more 'impl Agent for' block, and 'round_robin' and its 'Vec<Box<dyn Agent>>' will not change. It will be easier because all the agents will sit in one place while Rust makes sure the match covers every kind.
+
 ### 3. Why `Vec<Box<dyn Agent>>`
+
+'Vec<Agent>' doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. 'Vec<dyn Agent>' also fails because 'dyn Agent' is unsized, which means that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so 'Vec<Box<dyn Agent>>' can hold all our different agents such as the list we pass to 'round_robin'.
+
 
 ### 4. How big is the tree
 
