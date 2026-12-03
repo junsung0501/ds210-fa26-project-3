@@ -91,7 +91,7 @@ Adding a classmate's agent would be harder because it will require to edit the s
 ### 5. Your heuristic
 
 ```
-  #  Name                 Points  Wins  Draws  Losses
+  #  Name                 Points  Wins  Draws  Losses 
   1  mine(depth 4)           137    45      2       1
   2  mine(depth 2)           106    34      4      10
   3  score only(depth 4)      56    15     11      22
@@ -100,6 +100,9 @@ Adding a classmate's agent would be harder because it will require to edit the s
 ```
 
 ### 6. Process
+
+I used the starter 'my_heuristic', which returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed because 'score()' only counts runs of three that are already finished. I later changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my search already scored.
+
 
 ### AI citation
 
