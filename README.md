@@ -102,3 +102,5 @@ Adding a classmate's agent would be harder because it will require to edit the s
 ### 6. Process
 
 ### AI citation
+
+I used Claude as an assistant to help me understand the project and the writeup questions. It helped me to understand and write the codes such as the 'minimax search', 'round_robin', and 'my heuristic'. Also for the writeup, it helped me to understand the questions.
