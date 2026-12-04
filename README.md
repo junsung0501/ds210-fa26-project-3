@@ -67,14 +67,14 @@ Answer the questions from the project handout here, under the headings below. Le
 
 ### 1. Clone or undo
 
-In 'search', I made a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. I could've also copied the whole board before every move because the search tries hundreds of thousands of moves, which means there are hundreds of thousands of copies. The cost is that it will take much more time than changing and un-changing one square.
+In 'search', I applied the move and undid it by making a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. If I copied the whole board before every move, there would be way more memories, which means there will be hundreds of thousands of copies. The cost for cloning is that it will take much more time than changing and un-changing one square.
 ### 2. One trait, many agents
 
-Adding a classmate's agent would be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent is just one more 'impl Agent for' block, and 'round_robin' and its 'Vec<Box<dyn Agent>>' will not change. It will be easier because all the agents will sit in one place while Rust makes sure the match covers every kind.
+If I add a classmate's agent, it will be easier by all the agents sitting in one place and Rust will ensure sure that match covers every kind. However, it would also be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent will have its own 'impl Agent for' block. 
 
 ### 3. Why `Vec<Box<dyn Agent>>`
 
-'Vec<Agent>' doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. 'Vec<dyn Agent>' also fails because 'dyn Agent' is unsized, which means that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so 'Vec<Box<dyn Agent>>' can hold all our different agents such as the list we pass to 'round_robin'.
+'Vec<Agent>' doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. 'Vec<dyn Agent>' also fails because 'dyn Agent' is unsized, so that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so 'Vec<Box<dyn Agent>>' can hold all our different agents. 
 
 ### 4. How big is the tree
 
@@ -87,9 +87,11 @@ Adding a classmate's agent would be harder because it will require to edit the s
 | 7x7 | 3 | 110,544 | 0.210 s |
 | 7x7 | 4 | 5,085,024 | 9.595 s |
 
-I used the formula, n² × (n²−1) × … × (n²−d+1) to calculate the number of leaves. As the table moves from 5x5 to 7x7 at depth 4, it gives about 17 times more leaves at 7x7 compared to 5x5. Every time the depth goes up by one, each leaf splits into about n² − d, so the times in my table grow as well. If the heuristic looks at every cell, each leaf costs about n² work, which means the one move is about n^(2d) × n², which is O(n^(2d+2)) in big-O term.
+I used the formula, n² × (n²−1) × … × (n²−d+1) to calculate the number of leaves. For example, as the table moves from 5x5 to 7x7 at depth 4, it gives about 17 times more leaves at 7x7 compared to 5x5. Each leaf splits into about n² − (d − 1) every time the depth goes up by one, so the times in my table has also increased. If the heuristic looks at every cell in every direction, each leaf costs about n² work, so one move is about n^(2d) × n², which is O(n^(2d+2)) in big-O term.
 
 ### 5. Your heuristic
+
+My heuristic gives 2 points for a finished run and 1 point for an 'open two', which gives scores with two marks in a line with an empty third cell while O's are counting against X. I added the 'open twos' because 'score()' can't see a threat until it is finished.
 
 ```
   #  Name                 Points  Wins  Draws  Losses 
@@ -99,10 +101,11 @@ I used the formula, n² × (n²−1) × … × (n²−d+1) to calculate the numb
   4  score only(depth 2)      40    11      7      30
   5  Greedy                    7     1      4      43
 ```
-My heuristic gives 2 points for a finished run and 1 point for an 'open two' (two marks in a line with an empty third cell), and O's count against X. I added the open twos because 'score()' can't see a threat until it is finished. Also, in the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and it added 31 and 16 points from depth 2 to 4, so the heuristic mattered more than the depth. 
+In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and it added 31 and 16 points from depth 2 to 4. What surprised me was that my heuristic at depth 2 beat 'score-only' at depth 4, even though depth 4 looks two moves further ahead. With these results, I assume that the heuristic mattered more than the depth. 
+
 ### 6. Process
 
-I used the starter 'my_heuristic', which returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed because 'score()' only counts runs of three that are already finished. I later changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my search already scored.
+I used the original 'my_heuristic' and it returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed. I realized that it failed because 'score()' only counts runs of three that are already finished. In my commit at Checkpoint 3, I later changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my 'search' already scored.
 
 
 ### AI citation
