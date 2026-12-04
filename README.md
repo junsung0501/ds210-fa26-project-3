@@ -101,7 +101,7 @@ My heuristic gives 2 points for a finished run and 1 point for an 'open two' (tw
   4  score only(depth 2)      40    11      7      30
   5  Greedy                    7     1      4      43
 ```
-In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and 'mine' gained 31 points while 'score only' gained 16 from depth 2 to 4. What surprised me was that my heuristic at depth 2 had more scores than 'score-only' at depth 4, even though depth 4 looks two moves further ahead. With these results, I assume that the heuristic mattered more than the depth. 
+In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and 'mine' gained 31 points while 'score only' gained 16 from depth 2 to 4. What surprised me was that my heuristic at depth 2 had more points than 'score-only' at depth 4, even though depth 4 looks two moves further ahead. With these results, I assume that the heuristic mattered more than the depth. 
 
 ### 6. Process
 
