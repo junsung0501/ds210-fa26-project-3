@@ -88,6 +88,8 @@ Adding a classmate's agent would be harder because it will require to edit the s
 | 7x7 | 3 | 110,544 | 0.210 s |
 | 7x7 | 4 | 5,085,024 | 9.595 s |
 
+The number of leaves is calculated by the formula, n² × (n²−1) × … × (n²−d+1). As I see from the table, going from 5x5 to 7x7 at depth 4 gives about 17 times more leaves, Every time the depth goes up by one, each leaf splits into about n² − d new leaves such as 22 on 5x5 from depth 3 to 4, so the times in my table grow too. If the heuristic looks at every cell, each leaf costs about n² work, which means the one move is about n^(2d) × n², which is O(n^(2d+2)) in big-O term.
+
 ### 5. Your heuristic
 
 ```
