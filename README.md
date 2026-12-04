@@ -106,7 +106,7 @@ In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at dep
 
 ### 6. Process
 
-I used the original 'my_heuristic' and it returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed. I realized that it failed because 'score()' only counts runs of three that are already finished. In my commit at Checkpoint 3, I later changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my 'search' already scored.
+I used the original 'my_heuristic' and it returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed. I realized that it failed because 'score()' only counts runs of three that are already finished. In my commit at Checkpoint 3, I changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my 'search' already scored.
 
 
 ### AI citation
