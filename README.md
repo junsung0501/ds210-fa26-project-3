@@ -1,6 +1,6 @@
 # Project 3: Tic Tac Toe
 
-**Author:** _your name here_
+**Author:** _John_Lee_
 
 **GitHub username:** junsung0501
 
@@ -77,7 +77,6 @@ Adding a classmate's agent would be harder because it will require to edit the s
 
 'Vec<Agent>' doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. 'Vec<dyn Agent>' also fails because 'dyn Agent' is unsized, which means that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so 'Vec<Box<dyn Agent>>' can hold all our different agents such as the list we pass to 'round_robin'.
 
-
 ### 4. How big is the tree
 
 | Board | Depth | Leaves | Slowest move |
@@ -100,8 +99,7 @@ The number of leaves is calculated by the formula, n² × (n²−1) × … × (n
   4  score only(depth 2)      40    11      7      30
   5  Greedy                    7     1      4      43
 ```
-My heuristic gives 2 points for a finished run and 1 point for an 'open two', which are two marks in a line with an empty third cell. I noticed that O's are counting against X because 'score()' can't see a threat until it is finished. Also, in the standings, 'mine' beat 'score only' at both depths although it only added 31 and 16 points going from depth 2 to 4, so heuristic might matter more than the depth.
-
+My heuristic gives 2 points for a finished run and 1 point for an 'open two' (two marks in a line with an empty third cell), and O's count against X. I added the open twos because 'score()' can't see a threat until it is finished. Also, in the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and it added 31 and 16 points from depth 2 to 4, so the heuristic mattered more than the depth. 
 ### 6. Process
 
 I used the starter 'my_heuristic', which returned 'board.score()', but 4 of the 11 Checkpoint 3 tests failed because 'score()' only counts runs of three that are already finished. I later changed 'my_heuristic' to give 2 points per finished run and 1 point per 'open two', with O's counting against X, and then all 11 tests passed. If I could change anything next time, I would use HashMap to remember boards my search already scored.
