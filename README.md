@@ -67,14 +67,14 @@ Answer the questions from the project handout here, under the headings below. Le
 
 ### 1. Clone or undo
 
-In 'search', I applied the move and undid it by making a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. If I copied the whole board before every move, there would be way more memories, which means there will be hundreds of thousands of copies. The cost for cloning is that it will take much more time than changing and un-changing one square.
+In 'search', I applied the move and undid it by making a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. If I copied the whole board before every move, there would be way more memory, which means there will be hundreds of thousands of copies. The cost for cloning is that it will take much more time than changing and un-changing one square.
 ### 2. One trait, many agents
 
-If I add a classmate's agent, it will be easier by all the agents sitting in one place and Rust will ensure sure that match covers every kind. However, it would also be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent will have its own 'impl Agent for' block. 
+With the 'kind' enum design, adding a classmate's agent will be easier with all the agents sitting in one file and Rust will ensure that match covers every kind. However, it would also be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent will have its own 'impl Agent for' block. 
 
 ### 3. Why `Vec<Box<dyn Agent>>`
 
-'Vec<Agent>' doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. 'Vec<dyn Agent>' also fails because 'dyn Agent' is unsized, so that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so 'Vec<Box<dyn Agent>>' can hold all our different agents. 
+`Vec<Agent>` doesn't compile because 'Agent' is a trait, which means there is no real type for the 'Vec' to hold. `Vec<dyn Agent>` also fails because 'dyn Agent' is unsized, so that the compiler can't know its size. A 'Box' a fixed-size pointer to the agent on the heap, so `Vec<Box<dyn Agent>>` can hold all our different agents.
 
 ### 4. How big is the tree
 
@@ -91,7 +91,7 @@ I used the formula, n² × (n²−1) × … × (n²−d+1) to calculate the numb
 
 ### 5. Your heuristic
 
-My heuristic gives 2 points for a finished run and 1 point for an 'open two', which gives scores with two marks in a line with an empty third cell while O's are counting against X. I added the 'open twos' because 'score()' can't see a threat until it is finished.
+My heuristic gives 2 points for a finished run and 1 point for an 'open two' (two marks in a line with an empty third cell) while O's are counting against X. I added the 'open twos' because 'score()' can't see a threat until it is finished.
 
 ```
   #  Name                 Points  Wins  Draws  Losses 
@@ -101,7 +101,7 @@ My heuristic gives 2 points for a finished run and 1 point for an 'open two', wh
   4  score only(depth 2)      40    11      7      30
   5  Greedy                    7     1      4      43
 ```
-In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and it added 31 and 16 points from depth 2 to 4. What surprised me was that my heuristic at depth 2 beat 'score-only' at depth 4, even though depth 4 looks two moves further ahead. With these results, I assume that the heuristic mattered more than the depth. 
+In the standings, 'mine' beat 'score only' by 66 points at depth 2 and 81 at depth 4, and 'mine' added 31 and 16 points for 'score only' from depth 2 to 4. What surprised me was that my heuristic at depth 2 had more scores than 'score-only' at depth 4, even though depth 4 looks two moves further ahead. With these results, I assume that the heuristic mattered more than the depth. 
 
 ### 6. Process
 
