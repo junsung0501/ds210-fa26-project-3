@@ -70,7 +70,7 @@ Answer the questions from the project handout here, under the headings below. Le
 In 'search', I made a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. I could've also copied the whole board before every move because the search tries hundreds of thousands of moves, which means there are hundreds of thousands of copies. The cost is that it will take much more time than changing and un-changing one square.
 ### 2. One trait, many agents
 
-Adding a classmate's agent would be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, it's just one more 'impl Agent for' block, and 'round_robin' and its 'Vec<Box<dyn Agent>>' will not change. It will be easier because all the agents will sit in one place while Rust makes sure the match covers every kind.
+Adding a classmate's agent would be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent is just one more 'impl Agent for' block, and 'round_robin' and its 'Vec<Box<dyn Agent>>' will not change. It will be easier because all the agents will sit in one place while Rust makes sure the match covers every kind.
 
 ### 3. Why `Vec<Box<dyn Agent>>`
 
