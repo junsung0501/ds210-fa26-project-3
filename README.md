@@ -100,6 +100,7 @@ The number of leaves is calculated by the formula, n² × (n²−1) × … × (n
   4  score only(depth 2)      40    11      7      30
   5  Greedy                    7     1      4      43
 ```
+My heuristic gives 2 points for a finished run and 1 point for an 'open two', which are two marks in a line with an empty third cell. I noticed that O's are counting against X because 'score()' can't see a threat until it is finished. Also, in the standings, 'mine' beat 'score only' at both depths although it only added 31 and 16 points going from depth 2 to 4, so heuristic might matter more than the depth.
 
 ### 6. Process
 
