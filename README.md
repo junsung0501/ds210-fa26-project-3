@@ -68,6 +68,7 @@ Answer the questions from the project handout here, under the headings below. Le
 ### 1. Clone or undo
 
 In 'search', I applied the move and undid it by making a move on the board with 'apply_move', then I looked at the result, and then I took the move back with 'undo', so I kept using the same board the whole time. If I copied the whole board before every move, there would be way more memory, which means there will be hundreds of thousands of copies. The cost for cloning is that it will take much more time than changing and un-changing one square.
+
 ### 2. One trait, many agents
 
 With the 'kind' enum design, adding a classmate's agent will be easier with all the agents sitting in one file and Rust will ensure that match covers every kind. However, it would also be harder because it will require to edit the shared 'kind' enum and the big 'match' inside 'choose_move'. It will cause everyone's code to end up in one file. With our trait, a new agent will have its own 'impl Agent for' block. 
